@@ -110,8 +110,20 @@ void Backend::remove(const QString &name) {
   if (!name.isEmpty())
     post("delete", {{"name", name}}, "Delete");
 }
-void Backend::test(const QString &name, const QString &prompt) {
-  if (!name.isEmpty())
-    post("generate", {{"model", name}, {"prompt", prompt}, {"stream", false}},
-         "test");
+void Backend::test(const QString &name, const QString &prompt, int context,
+                   int gpuLayers, double temperature) {
+  if (name.isEmpty() || context < 512 || context > 131072 || gpuLayers < 0 ||
+      gpuLayers > 999 || temperature < 0 || temperature > 2) {
+    m_status = tr("Choose a model and valid inference settings.");
+    emit changed();
+    return;
+  }
+  post("generate",
+       {{"model", name},
+        {"prompt", prompt},
+        {"stream", false},
+        {"options", QVariantMap{{"num_ctx", context},
+                                {"num_gpu", gpuLayers},
+                                {"temperature", temperature}}}},
+       "test");
 }

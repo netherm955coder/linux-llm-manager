@@ -4,7 +4,7 @@ Early development build of a native Qt Quick application for Linux and Wayland.
 
 ## Current capabilities
 
-List Ollama models, pull and remove models, test a prompt, and show NVIDIA GPU and RAM information. All requests target 127.0.0.1.
+List Ollama models, pull and remove models, test a prompt with context, GPU layer and temperature controls, estimate installed model disk size, and show NVIDIA GPU and RAM information. All requests target 127.0.0.1.
 
 ## Requirements
 

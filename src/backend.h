@@ -17,7 +17,8 @@ public:
   Q_INVOKABLE void refresh();
   Q_INVOKABLE void pull(const QString &name);
   Q_INVOKABLE void remove(const QString &name);
-  Q_INVOKABLE void test(const QString &name, const QString &prompt);
+  Q_INVOKABLE void test(const QString &name, const QString &prompt, int context,
+                        int gpuLayers, double temperature);
 signals:
   void changed();
 

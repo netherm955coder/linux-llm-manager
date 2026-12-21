@@ -16,6 +16,12 @@ private slots:
     Theme theme(dir.path());
     QCOMPARE(theme.accent(), QColor("#FFD60A"));
   }
+  void rejectsInvalidInferenceSettings() {
+    Backend backend;
+    backend.test("", "hello", 0, -1, 5);
+    QCOMPARE(backend.status(),
+             QString("Choose a model and valid inference settings."));
+  }
   void windowLoads() {
     QTemporaryDir dir;
     Theme theme(dir.path());

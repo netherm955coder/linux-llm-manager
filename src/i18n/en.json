@@ -1,6 +1,9 @@
 {
   "%1 completed.": "%1 completed.",
+  "Choose a model and valid inference settings.": "Choose a model and valid inference settings.",
   "Connected to local Ollama.": "Connected to local Ollama.",
+  "Context": "Context",
+  "GPU layers": "GPU layers",
   "Ollama model name": "Ollama model name",
   "Ollama unavailable: %1": "Ollama unavailable: %1",
   "Pull model": "Pull model",
@@ -10,6 +13,7 @@
   "Remove model?": "Remove model?",
   "Select": "Select",
   "Selected: %1": "Selected: %1",
+  "Temperature": "Temperature",
   "Test": "Test",
   "Test prompt": "Test prompt",
   "Working\u2026": "Working\u2026"

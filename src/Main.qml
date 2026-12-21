@@ -21,7 +21,7 @@ ApplicationWindow {
     ListView { id: list; Layout.fillWidth: true; Layout.fillHeight: true; clip: true; model: backend.models
         delegate: Rectangle { required property var modelData; required property int index; width: list.width; height: 58; color: index % 2 ? "#202024" : "#17171b"
             RowLayout { anchors.fill: parent; anchors.margins: 8
-                Label { text: modelData.name; Layout.fillWidth: true; elide: Text.ElideRight }
+                Label { text: modelData.name + "  ·  " + (modelData.size / 1073741824).toFixed(1) + " GiB"; Layout.fillWidth: true; elide: Text.ElideRight }
                 Button { text: qsTr("Select"); onClicked: selected=modelData.name }
                 Button { text: qsTr("Remove"); onClicked: { pending=modelData.name; confirm.open() } }
             }
@@ -29,8 +29,16 @@ ApplicationWindow {
     }
     Label { text: qsTr("Selected: %1").arg(selected); Layout.fillWidth: true }
     RowLayout { Layout.fillWidth: true
-        TextField { id: prompt; Layout.fillWidth: true; placeholderText: qsTr("Test prompt"); onAccepted: backend.test(selected,text) }
-        Button { text: qsTr("Test"); enabled: selected !== ""; onClicked: backend.test(selected,prompt.text) }
+        Label { text: qsTr("Context") }
+        SpinBox { id: context; from: 512; to: 131072; value: 8192; stepSize: 1024; editable: true }
+        Label { text: qsTr("GPU layers") }
+        SpinBox { id: gpuLayers; from: 0; to: 999; value: 999; editable: true }
+        Label { text: qsTr("Temperature") }
+        SpinBox { id: temperature; from: 0; to: 20; value: 7; editable: true; textFromValue: function(v) { return (v/10).toFixed(1) }; valueFromText: function(t) { return Math.round(parseFloat(t) * 10) } }
+    }
+    RowLayout { Layout.fillWidth: true
+        TextField { id: prompt; Layout.fillWidth: true; placeholderText: qsTr("Test prompt"); onAccepted: backend.test(selected,text,context.value,gpuLayers.value,temperature.value/10) }
+        Button { text: qsTr("Test"); enabled: selected !== ""; onClicked: backend.test(selected,prompt.text,context.value,gpuLayers.value,temperature.value/10) }
     }
         Label { objectName: "status"; text: backend.status; Layout.fillWidth: true; wrapMode: Text.Wrap; color: theme.accent }
     }
