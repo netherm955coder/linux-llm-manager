@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Linux LLM Manager
+Comment=List Ollama models, pull and remove models, test a prompt, and show NVIDIA GPU and RAM information
+Exec=linux-llm-manager
+Icon=linux-llm-manager
+Terminal=false
+Categories=Utility;
+StartupWMClass=linux-llm-manager

@@ -1,0 +1,16 @@
+{
+  "%1 completed.": "%1 completed.",
+  "Connected to local Ollama.": "Connected to local Ollama.",
+  "Ollama model name": "Ollama model name",
+  "Ollama unavailable: %1": "Ollama unavailable: %1",
+  "Pull model": "Pull model",
+  "RAM unavailable": "RAM unavailable",
+  "Refresh": "Refresh",
+  "Remove": "Remove",
+  "Remove model?": "Remove model?",
+  "Select": "Select",
+  "Selected: %1": "Selected: %1",
+  "Test": "Test",
+  "Test prompt": "Test prompt",
+  "Working\u2026": "Working\u2026"
+}
